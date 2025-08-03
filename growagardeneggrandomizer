@@ -1,0 +1,44 @@
+local Pets = {
+    "Common Dog",
+    "Uncommon Cat",
+    "Rare Dragon",
+    "Epic Phoenix",
+    "Legendary Unicorn"
+}
+
+-- Function to choose a random pet
+local function getRandomPet()
+    local randomIndex = math.random(1, #Pets)
+    return Pets[randomIndex]
+end
+
+-- Function to give the pet to YOU only
+local function givePetToPlayer(player)
+    local pet = getRandomPet()
+    print(player.Name .. " has received: " .. pet)
+
+    -- Inventory folder setup
+    local inventory = player:FindFirstChild("PetInventory")
+    if not inventory then
+        inventory = Instance.new("Folder")
+        inventory.Name = "PetInventory"
+        inventory.Parent = player
+    end
+
+    -- Store pet as StringValue
+    local petValue = Instance.new("StringValue")
+    petValue.Name = pet
+    petValue.Value = "Owned"
+    petValue.Parent = inventory
+end
+
+-- Trigger only for your username
+game.Players.PlayerAdded:Connect(function(player)
+    if player.Name == "ksishbdsk" or player.DisplayName == "koji_second" then
+        player.Chatted:Connect(function(message)
+            if message:lower() == "!hatch" then
+                givePetToPlayer(player)
+            end
+        end)
+    end
+end)
